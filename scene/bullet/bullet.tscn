@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://b3d6hjim457pf"]
+
+[ext_resource type="Script" uid="uid://dfq334iwxxfx3" path="res://script/bullet.gd" id="1_h8gla"]
+[ext_resource type="Texture2D" uid="uid://dmlm2prxgqdt5" path="res://icon.svg" id="2_05px5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2b2rl"]
+radius = 15.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v8qja"]
+radius = 27.4591
+
+[node name="Bullet" type="CharacterBody2D"]
+scale = Vector2(0.245, 0.245)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_h8gla")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-3.93391e-06, 0.999996)
+scale = Vector2(0.34375, 0.34375)
+texture = ExtResource("2_05px5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_2b2rl")
+disabled = true
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(0.5, 0.5)
+scale = Vector2(2.25, 2.35)
+
+[node name="Area2D" type="Area2D" parent="." groups=["bullet"]]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_v8qja")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

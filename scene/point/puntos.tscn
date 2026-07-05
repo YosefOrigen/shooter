@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3 uid="uid://cxx13bfxmc1ag"]
+
+[ext_resource type="Script" uid="uid://bba0vtxwfxeib" path="res://script/puntos.gd" id="1_p82v1"]
+[ext_resource type="Texture2D" uid="uid://baha375t76sby" path="res://sprite/ui/ui.png" id="2_ucewx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jww2j"]
+radius = 11.3349
+height = 22.6699
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wy0nr"]
+atlas = ExtResource("2_ucewx")
+region = Rect2(179, 61, 18, 17)
+
+[sub_resource type="Animation" id="Animation_p82v1"]
+resource_name = "recoger"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ucewx"]
+_data = {
+&"recoger": SubResource("Animation_p82v1")
+}
+
+[node name="Puntos" type="Area2D"]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_p82v1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_jww2j")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0.00021261, 0.063333)
+scale = Vector2(0.365796, 0.365796)
+texture = SubResource("AtlasTexture_wy0nr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ucewx")
+}
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

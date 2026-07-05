@@ -1,0 +1,473 @@
+[gd_scene load_steps=34 format=3 uid="uid://lqb8fjanp20p"]
+
+[ext_resource type="Script" uid="uid://cts5diu10wgnv" path="res://script/player.gd" id="1_hjaqi"]
+[ext_resource type="Texture2D" uid="uid://cyloylwmbj7xx" path="res://sprite/player/atlas_player.png" id="2_ct4mp"]
+[ext_resource type="Script" uid="uid://baiqsqthq5ahc" path="res://script/move_joystick.gd" id="4_oh5ij"]
+[ext_resource type="Texture2D" uid="uid://c0h0xff5nw6jy" path="res://sprite/player/Joystick.png" id="5_hp4bs"]
+[ext_resource type="Texture2D" uid="uid://cvvaqfyrp4rfp" path="res://sprite/player/SmallHandleFilled.png" id="6_g2vtq"]
+[ext_resource type="Script" uid="uid://h660msqxqx21" path="res://script/rotation_joystick.gd" id="7_hp4bs"]
+[ext_resource type="Texture2D" uid="uid://c5b18b8hxn6v" path="res://sprite/player/render000.png" id="8_2fvbb"]
+[ext_resource type="Texture2D" uid="uid://baha375t76sby" path="res://sprite/ui/ui.png" id="8_g2vtq"]
+[ext_resource type="Script" uid="uid://52af6oy2tmf3" path="res://script/veneno.gd" id="8_ml7e8"]
+
+[sub_resource type="Animation" id="Animation_g2vtq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_ml7e8"]
+resource_name = "idle"
+length = 0.600003
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.333333, 0.466667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [10, 11, 12, 13]
+}
+
+[sub_resource type="Animation" id="Animation_2fvbb"]
+resource_name = "idle"
+length = 0.500003
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0666667, 0.133333, 0.2, 0.266667, 0.333333, 0.4, 0.466667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ihjo1"]
+_data = {
+&"RESET": SubResource("Animation_g2vtq"),
+&"idle": SubResource("Animation_ml7e8"),
+&"run": SubResource("Animation_2fvbb")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dk1vr"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_34jf3"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_u7b46"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_j4wxg"]
+advance_mode = 2
+advance_condition = &"is_run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bup7g"]
+advance_mode = 2
+advance_condition = &"is_idle"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_4ja17"]
+states/Start/position = Vector2(516, 198.667)
+states/idle/node = SubResource("AnimationNodeAnimation_dk1vr")
+states/idle/position = Vector2(515.111, 137.333)
+states/run/node = SubResource("AnimationNodeAnimation_34jf3")
+states/run/position = Vector2(581.778, 86.6667)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_u7b46"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_j4wxg"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_bup7g")]
+graph_offset = Vector2(-64, -10)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hqtel"]
+radius = 5.0
+height = 10.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hp4bs"]
+atlas = ExtResource("8_g2vtq")
+region = Rect2(515, 5, 11, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2vtq"]
+atlas = ExtResource("8_g2vtq")
+region = Rect2(178, 32, 320, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fvbb"]
+atlas = ExtResource("8_g2vtq")
+region = Rect2(293, 79, 49, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ml7e8"]
+atlas = ExtResource("8_g2vtq")
+region = Rect2(241, 80, 48, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihjo1"]
+atlas = ExtResource("8_g2vtq")
+region = Rect2(178, 83, 59, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxu2o"]
+atlas = ExtResource("8_g2vtq")
+region = Rect2(178, 94, 59, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dk1vr"]
+atlas = ExtResource("8_g2vtq")
+region = Rect2(199, 65, 191, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34jf3"]
+atlas = ExtResource("8_g2vtq")
+region = Rect2(179, 61, 18, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ml7e8"]
+radius = 21.8956
+
+[sub_resource type="Animation" id="Animation_dk1vr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spr_veneno:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_ihjo1"]
+resource_name = "veneno"
+length = 0.833338
+loop_mode = 1
+step = 0.0416667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spr_veneno:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0416667, 0.0833333, 0.125, 0.166667, 0.208333, 0.25, 0.291667, 0.333333, 0.375, 0.416667, 0.458333, 0.5, 0.541667, 0.583333, 0.625, 0.666667, 0.708333, 0.75, 0.791667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_34jf3"]
+_data = {
+&"RESET": SubResource("Animation_dk1vr"),
+&"veneno": SubResource("Animation_ihjo1")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7b46"]
+atlas = ExtResource("8_g2vtq")
+region = Rect2(7, 27, 9, 1)
+
+[node name="player" type="CharacterBody2D" groups=["player"]]
+z_index = 4
+collision_layer = 5
+motion_mode = 1
+script = ExtResource("1_hjaqi")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ihjo1")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeStateMachine_4ja17")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/is_idle = false
+parameters/conditions/is_run = false
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_ct4mp")
+hframes = 10
+vframes = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 9)
+shape = SubResource("CapsuleShape2D_hqtel")
+
+[node name="guns" type="Sprite2D" parent="."]
+position = Vector2(0.167322, 11.9895)
+scale = Vector2(0.66281, 0.600797)
+texture = SubResource("AtlasTexture_hp4bs")
+offset = Vector2(1.79119, -0.153643)
+
+[node name="bullet_position" type="Marker2D" parent="guns"]
+position = Vector2(7.34648, -2.00558)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.5, 1.5)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="move_joystick" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -330.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_oh5ij")
+
+[node name="base" type="TextureRect" parent="CanvasLayer/move_joystick"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 83.0
+offset_top = 237.0
+offset_right = 123.0
+offset_bottom = -79.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(50, 51)
+texture = ExtResource("5_hp4bs")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="stick" type="TextureRect" parent="CanvasLayer/move_joystick"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 87.0
+offset_top = 244.0
+offset_right = 120.0
+offset_bottom = -86.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(17, 14)
+texture = ExtResource("6_g2vtq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="rotation_joystick" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 327.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_hp4bs")
+
+[node name="base" type="TextureRect" parent="CanvasLayer/rotation_joystick"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 83.0
+offset_top = 237.0
+offset_right = -160.0
+offset_bottom = -79.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(50, 51)
+texture = ExtResource("5_hp4bs")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="stick" type="TextureRect" parent="CanvasLayer/rotation_joystick"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 87.0
+offset_top = 244.0
+offset_right = -163.0
+offset_bottom = -86.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(17, 14)
+texture = ExtResource("6_g2vtq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="perfil" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -313.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="fondo" type="TextureRect" parent="CanvasLayer/perfil"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_g2vtq")
+stretch_mode = 4
+
+[node name="diamante" type="TextureButton" parent="CanvasLayer/perfil"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 303.0
+offset_top = 1.0
+offset_right = -253.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_2fvbb")
+stretch_mode = 4
+
+[node name="moneda" type="TextureButton" parent="CanvasLayer/perfil"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 201.0
+offset_top = 3.0
+offset_right = -355.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = SubResource("AtlasTexture_ml7e8")
+stretch_mode = 4
+
+[node name="vida" type="TextureProgressBar" parent="CanvasLayer/perfil"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 22.0
+offset_right = -472.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 100.0
+nine_patch_stretch = true
+texture_progress = SubResource("AtlasTexture_ihjo1")
+
+[node name="escudo" type="TextureProgressBar" parent="CanvasLayer/perfil"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 22.0
+offset_right = -472.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+min_value = 100.0
+max_value = 125.0
+value = 100.0
+nine_patch_stretch = true
+texture_progress = SubResource("AtlasTexture_cxu2o")
+
+[node name="puntos" type="TextureProgressBar" parent="CanvasLayer/perfil"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 217.0
+offset_top = 47.0
+offset_right = -169.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+nine_patch_stretch = true
+texture_progress = SubResource("AtlasTexture_dk1vr")
+
+[node name="puntos2" type="TextureRect" parent="CanvasLayer/perfil"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 205.0
+offset_top = 44.0
+offset_right = -415.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_34jf3")
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="CanvasLayer/perfil"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 70.0
+offset_top = 22.0
+offset_right = -490.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.81, 0.81)
+text = "100"
+vertical_alignment = 1
+
+[node name="cooldown_disparo" type="Timer" parent="."]
+wait_time = 0.272
+
+[node name="veneno" type="Node2D" parent="."]
+visible = false
+z_index = 1
+z_as_relative = false
+position = Vector2(0, 7)
+script = ExtResource("8_ml7e8")
+
+[node name="Area2D" type="Area2D" parent="veneno"]
+position = Vector2(0, -1)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="veneno/Area2D"]
+position = Vector2(-0.122849, 0.368538)
+shape = SubResource("CircleShape2D_ml7e8")
+
+[node name="Spr_veneno" type="Sprite2D" parent="veneno"]
+modulate = Color(1, 1, 1, 0.286275)
+position = Vector2(-0.0258371, 0.0845237)
+scale = Vector2(0.257228, 0.257228)
+texture = ExtResource("8_2fvbb")
+offset = Vector2(-4.46609, -8.65331)
+hframes = 5
+vframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="veneno"]
+libraries = {
+&"": SubResource("AnimationLibrary_34jf3")
+}
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+offset_left = -3.96872
+offset_top = 16.5404
+offset_right = 5.03128
+offset_bottom = 17.5404
+max_value = 200.0
+value = 100.0
+texture_progress = SubResource("AtlasTexture_u7b46")
+
+[node name="veneno_cooldown" type="Timer" parent="."]
+
+[connection signal="timeout" from="cooldown_disparo" to="." method="_on_cooldown_disparo_timeout"]
+[connection signal="body_entered" from="veneno/Area2D" to="veneno" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="veneno/Area2D" to="veneno" method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="veneno_cooldown" to="veneno" method="_on_habilidad_cooldown_timeout"]

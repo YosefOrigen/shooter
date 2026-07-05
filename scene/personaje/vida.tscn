@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://begii1dmj3rx6"]
+
+[ext_resource type="Script" uid="uid://bnfopsx18emun" path="res://scene/personaje/vida.gd" id="1_684kn"]
+[ext_resource type="Texture2D" uid="uid://baha375t76sby" path="res://sprite/ui/ui.png" id="1_bripl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_684kn"]
+radius = 5.0578
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00a0x"]
+atlas = ExtResource("1_bripl")
+region = Rect2(240, 97, 9, 8)
+
+[node name="Node2D" type="Area2D"]
+script = ExtResource("1_684kn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_684kn")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_00a0x")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

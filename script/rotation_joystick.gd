@@ -1,0 +1,64 @@
+extends Control
+
+@onready var base = $base
+@onready var stick = $stick
+
+var radius := 50.0
+var dragging := false
+var rotation_vector := Vector2.ZERO
+var touch_position := Vector2.ZERO
+
+func _ready():
+	if base == null:
+		push_error("Base node not found!")
+	if stick == null:
+		push_error("Stick node not found!")
+	
+	base.visible = false
+	stick.visible = false
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	
+
+func _gui_input(event):
+	if event is InputEventScreenTouch:
+		if event.pressed and not dragging:
+			# GUARDAR LA POSICIÓN GLOBAL DEL TOQUE
+			touch_position = event.position
+			
+			# IMPORTANTE: Usar global_position para posicionar los elementos visuales
+			base.position = touch_position - base.size / 2
+			stick.position = touch_position - stick.size / 2
+			
+			base.visible = true
+			stick.visible = true
+			dragging = true
+			
+		elif not event.pressed and dragging:
+			_reset_joystick()
+			
+	elif event is InputEventScreenDrag and dragging:
+		# Usar coordenadas GLOBALES para el cálculo
+		var offset = event.position - touch_position
+		
+		if offset.length() > radius:
+			offset = offset.normalized() * radius
+		
+		# Usar global_position para el stick
+		stick.position = touch_position + offset - stick.size / 2
+		rotation_vector = offset / radius
+
+func _reset_joystick():
+	base.visible = false
+	stick.visible = false
+	dragging = false
+	rotation_vector = Vector2.ZERO
+	touch_position = Vector2.ZERO
+
+func get_rotation_vector() -> Vector2:
+	return rotation_vector
+
+func is_active() -> bool:
+	return dragging
+
+func get_rotation_angle() -> float:
+	return rotation_vector.angle()
