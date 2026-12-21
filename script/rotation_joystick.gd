@@ -7,6 +7,9 @@ var radius := 50.0
 var dragging := false
 var rotation_vector := Vector2.ZERO
 var touch_position := Vector2.ZERO
+## Dedo que controla este joystick (-1 = ninguno). Evita que un segundo
+## dedo sobre la misma zona le robe el control al primero.
+var touch_index := -1
 
 func _ready():
 	if base == null:
@@ -22,10 +25,10 @@ func _ready():
 func _gui_input(event):
 	if event is InputEventScreenTouch:
 		if event.pressed and not dragging:
-			# GUARDAR LA POSICIÓN GLOBAL DEL TOQUE
+			touch_index = event.index
+			# event.position llega en coordenadas locales de este Control
 			touch_position = event.position
 			
-			# IMPORTANTE: Usar global_position para posicionar los elementos visuales
 			base.position = touch_position - base.size / 2
 			stick.position = touch_position - stick.size / 2
 			
@@ -33,17 +36,15 @@ func _gui_input(event):
 			stick.visible = true
 			dragging = true
 			
-		elif not event.pressed and dragging:
+		elif not event.pressed and dragging and event.index == touch_index:
 			_reset_joystick()
 			
-	elif event is InputEventScreenDrag and dragging:
-		# Usar coordenadas GLOBALES para el cálculo
+	elif event is InputEventScreenDrag and dragging and event.index == touch_index:
 		var offset = event.position - touch_position
 		
 		if offset.length() > radius:
 			offset = offset.normalized() * radius
 		
-		# Usar global_position para el stick
 		stick.position = touch_position + offset - stick.size / 2
 		rotation_vector = offset / radius
 
@@ -51,6 +52,7 @@ func _reset_joystick():
 	base.visible = false
 	stick.visible = false
 	dragging = false
+	touch_index = -1
 	rotation_vector = Vector2.ZERO
 	touch_position = Vector2.ZERO
 

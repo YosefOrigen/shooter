@@ -28,6 +28,12 @@ func _on_pause_2_pressed() -> void:
 	_configuracion_nivel.activar_ventana_pause()
 func _on_atras_pressed() -> void:
 	_configuracion_nivel.desactivar_ventana_pause()
+
+## Botones de la pantalla de game over
+func _on_reintentar_pressed() -> void:
+	_configuracion_nivel.reiniciar_nivel()
+func _on_menu_principal_pressed() -> void:
+	_configuracion_nivel.nenu_principal()
 	
 
 

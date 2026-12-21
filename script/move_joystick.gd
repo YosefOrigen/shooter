@@ -7,6 +7,9 @@ var radius := 50.0
 var dragging := false
 var direction := Vector2.ZERO
 var touch_position := Vector2.ZERO
+## Dedo que controla este joystick (-1 = ninguno). Evita que un segundo
+## dedo sobre la misma zona le robe el control al primero.
+var touch_index := -1
 
 func _ready():
 	# Verificar que los nodos existen
@@ -23,22 +26,20 @@ func _ready():
 func _gui_input(event):
 	if event is InputEventScreenTouch:
 		if event.pressed and not dragging:
-			# Verificar que el toque está dentro del área del control
-			if not is_point_in_control_area(event.position):
-				return
+			touch_index = event.index
 				
-			# Guardar posición global del toque
+			# event.position llega en coordenadas locales de este Control
 			touch_position = event.position
-			# Posicionar base y stick en coordenadas globales
-			base.global_position = touch_position - base.size / 2
-			stick.global_position = touch_position - stick.size / 2
+			# Posicionar base y stick (hijos de este Control) en coordenadas locales
+			base.position = touch_position - base.size / 2
+			stick.position = touch_position - stick.size / 2
 			base.visible = true
 			stick.visible = true
 			dragging = true
-		elif not event.pressed and dragging:
+		elif not event.pressed and dragging and event.index == touch_index:
 			_reset_joystick()
 
-	elif event is InputEventScreenDrag and dragging:
+	elif event is InputEventScreenDrag and dragging and event.index == touch_index:
 		# Calcular offset desde la posición inicial del toque
 		var offset = event.position - touch_position
 		
@@ -47,13 +48,14 @@ func _gui_input(event):
 			offset = offset.normalized() * radius
 		
 		# Posicionar el stick relativo a la posición inicial
-		stick.global_position = touch_position + offset - stick.size / 2
+		stick.position = touch_position + offset - stick.size / 2
 		direction = offset / radius
 
 func _reset_joystick():
 	base.visible = false
 	stick.visible = false
 	dragging = false
+	touch_index = -1
 	direction = Vector2.ZERO
 	touch_position = Vector2.ZERO
 
