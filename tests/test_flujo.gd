@@ -87,6 +87,37 @@ func _ejecutar():
 	nivel.get_node("CanvasLayer/Control/Container_habilidad/habilidad_2/fondo habilidad").pressed.emit()
 	comprobar(not paused and p.speed == 95, "pulsar una mejora la aplica y reanuda")
 
+	# --- Joysticks tras elegir una mejora ---
+	var mj = p.get_node("CanvasLayer/move_joystick")
+	var rj = p.get_node("CanvasLayer/rotation_joystick")
+	for j in [mj, rj]:
+		var toque = InputEventScreenTouch.new()
+		toque.index = 0 if j == mj else 1
+		toque.pressed = true
+		toque.position = Vector2(60, 200)
+		j._gui_input(toque)
+	gp.puntos_value = 100
+	gp.generar_habilidad_aleatoria()
+	await esperar(2)
+	# Con el juego en pausa se suelta el dedo: el joystick no recibe el evento.
+	nivel.get_node("CanvasLayer/Control/Container_habilidad/habilidad_2/fondo habilidad").pressed.emit()
+	await esperar(2)
+	var libres = not mj.is_active() and not rj.is_active()
+	var toque2 = InputEventScreenTouch.new()
+	toque2.index = 2
+	toque2.pressed = true
+	toque2.position = Vector2(80, 150)
+	mj._gui_input(toque2)
+	var arrastre = InputEventScreenDrag.new()
+	arrastre.index = 2
+	arrastre.position = Vector2(130, 150)
+	mj._gui_input(arrastre)
+	comprobar(libres and mj.is_active() and mj.get_direction().x > 0.9, "los joysticks responden tras elegir una mejora")
+	var soltar = InputEventScreenTouch.new()
+	soltar.index = 2
+	soltar.pressed = false
+	mj._gui_input(soltar)
+
 	# --- Pausa ---
 	nivel.get_node("Spawn").process_mode = Node.PROCESS_MODE_INHERIT
 	conf.activar_ventana_pause()

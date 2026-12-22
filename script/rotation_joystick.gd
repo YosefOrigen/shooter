@@ -48,6 +48,13 @@ func _gui_input(event):
 		stick.position = touch_position + offset - stick.size / 2
 		rotation_vector = offset / radius
 
+## Al pausar (p. ej. al elegir una mejora) este Control deja de recibir
+## eventos y se pierde el soltar del dedo; por eso se reinicia al pausar
+## y al reanudar, para no quedar bloqueado con un toque antiguo.
+func _notification(what):
+	if what == NOTIFICATION_PAUSED or what == NOTIFICATION_UNPAUSED:
+		_reset_joystick()
+
 func _reset_joystick():
 	base.visible = false
 	stick.visible = false
